@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Build
+dist/
+.cache/
+
+# Editor
+.vscode/
+.idea/
+
+# Generated reports and temporary files
+report-qa/
+*.tmp
+~$*.docx
+
+# Environment files
+.env
