@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CarbonWise is a privacy-first carbon footprint calculator, analytics dashboard, and climate action tracker for SDG 13.">
+  <meta name="theme-color" content="#188c61">
+  <title>CarbonWise | Climate Analytics Dashboard</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="CarbonWise home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>Carbon<span>Wise</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#actions">Actions</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+    <a class="header-cta" href="#calculator">Calculate footprint</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> SDG 13: Climate Action</p>
+        <h1>Climate choices.<br><em>Tracked intelligently.</em></h1>
+        <p class="hero-text">CarbonWise estimates daily emissions, stores trend history, recommends high-impact actions, and exports your data without sending anything to a server.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#calculator">Start analysis <span aria-hidden="true">-></span></a>
+          <a class="button secondary" href="#analytics">View dashboard</a>
+        </div>
+        <div class="hero-proof" aria-label="Project highlights">
+          <div><strong>4</strong><span>emission categories</span></div>
+          <div><strong>9</strong><span>tracked actions</span></div>
+          <div><strong>0</strong><span>backend data leaks</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Current carbon footprint summary">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="earth">
+          <div class="earth-label"><span>Today</span><strong id="hero-total">5.7</strong><small>kg CO2e</small></div>
+        </div>
+        <div class="float-card transport"><span aria-hidden="true">T</span><div><strong>Largest source</strong><small id="hero-largest">Transport</small></div></div>
+        <div class="float-card streak"><span aria-hidden="true">OK</span><div><strong id="hero-streak">0 day streak</strong><small>Keep taking action</small></div></div>
+        <div class="sdg-badge"><strong>13</strong><span>Climate<br>Action</span></div>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="calculator">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Daily estimate</p>
+          <h2>Calculate your footprint</h2>
+        </div>
+        <p>Adjust your daily activities. The dashboard updates instantly and can save each day as a local history record.</p>
+      </div>
+
+      <div class="calculator-grid">
+        <form class="calculator-card" id="footprint-form">
+          <div class="input-group">
+            <div class="input-title">
+              <span class="icon transport-icon" aria-hidden="true">T</span>
+              <div><strong>Transport</strong><small>How far do you travel?</small></div>
+              <output id="travel-output" for="travel">12 km</output>
+            </div>
+            <input id="travel" type="range" min="0" max="100" value="12" aria-describedby="travel-help">
+            <div class="range-labels" id="travel-help"><span>0 km</span><span>100 km</span></div>
+            <label class="select-label" for="transport-type">Main travel method</label>
+            <select id="transport-type">
+              <option value="0">Walking / cycling</option>
+              <option value="0.04">Bus / train</option>
+              <option value="0.12">Electric vehicle</option>
+              <option value="0.21" selected>Petrol / diesel car</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <div class="input-title">
+              <span class="icon food-icon" aria-hidden="true">F</span>
+              <div><strong>Food</strong><small>Meals with meat or dairy</small></div>
+              <output id="meals-output" for="meals">2 meals</output>
+            </div>
+            <input id="meals" type="range" min="0" max="5" value="2">
+            <div class="range-labels"><span>Plant-based</span><span>5 meals</span></div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-title">
+              <span class="icon energy-icon" aria-hidden="true">E</span>
+              <div><strong>Home energy</strong><small>Hours of heavy electricity use</small></div>
+              <output id="energy-output" for="energy">5 hours</output>
+            </div>
+            <input id="energy" type="range" min="0" max="16" value="5">
+            <div class="range-labels"><span>0 hours</span><span>16 hours</span></div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-title">
+              <span class="icon waste-icon" aria-hidden="true">W</span>
+              <div><strong>Waste</strong><small>Disposable items used today</small></div>
+              <output id="waste-output" for="waste">3 items</output>
+            </div>
+            <input id="waste" type="range" min="0" max="15" value="3">
+            <div class="range-labels"><span>Zero waste</span><span>15 items</span></div>
+          </div>
+        </form>
+
+        <aside class="results-card" aria-live="polite">
+          <p class="result-label">Estimated daily footprint</p>
+          <div class="score-ring" id="score-ring">
+            <div><strong id="total-score">5.7</strong><span>kg CO2e</span><small>per day</small></div>
+          </div>
+          <div class="comparison">
+            <span id="comparison-icon" aria-hidden="true">v</span>
+            <p><strong id="comparison-title">Below global average</strong><small id="comparison-text">You are 29% under the daily reference.</small></p>
+          </div>
+          <div class="breakdown">
+            <div><span><i class="dot dot-transport"></i>Transport</span><strong id="transport-score">2.5 kg</strong></div>
+            <div><span><i class="dot dot-food"></i>Food</span><strong id="food-score">1.8 kg</strong></div>
+            <div><span><i class="dot dot-energy"></i>Energy</span><strong id="energy-score">1.0 kg</strong></div>
+            <div><span><i class="dot dot-waste"></i>Waste</span><strong id="waste-score">0.4 kg</strong></div>
+          </div>
+          <button class="button primary full" id="save-day" type="button">Save today's entry</button>
+          <p class="microcopy" id="save-status">History is stored locally in your browser.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="analytics-section" id="analytics">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Analytics</p>
+          <h2>Personal dashboard</h2>
+        </div>
+        <p>Set a monthly goal, review your trend line, and export the data for a portfolio demo or future backend integration.</p>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>30-day average</span>
+          <strong id="avg-score">0.0</strong>
+          <small>kg CO2e per saved day</small>
+        </article>
+        <article class="stat-card">
+          <span>Saved entries</span>
+          <strong id="entry-count">0</strong>
+          <small>local records</small>
+        </article>
+        <article class="stat-card">
+          <span>Best recorded day</span>
+          <strong id="best-day">0.0</strong>
+          <small>kg CO2e</small>
+        </article>
+        <article class="stat-card">
+          <span>Action savings</span>
+          <strong id="saved-impact">0</strong>
+          <small>kg CO2e per year</small>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="chart-card">
+          <div class="card-heading">
+            <div>
+              <h3>Emission trend</h3>
+              <p>Latest saved daily entries</p>
+            </div>
+            <button class="ghost-button" id="seed-demo-data" type="button">Load demo trend</button>
+          </div>
+          <svg class="trend-chart" id="trend-chart" viewBox="0 0 640 250" role="img" aria-label="Saved carbon footprint trend chart"></svg>
+        </article>
+
+        <article class="history-card">
+          <div class="card-heading">
+            <div>
+              <h3>Saved history</h3>
+              <p>Review, edit, or remove old entries from your local record.</p>
+            </div>
+          </div>
+          <div id="history-list" class="history-list" aria-label="Saved footprint history"></div>
+        </article>
+
+        <article class="goal-card">
+          <div class="card-heading">
+            <div>
+              <h3>Monthly target</h3>
+              <p>Track against your chosen CO2e limit</p>
+            </div>
+          </div>
+          <label for="monthly-goal">Goal in kg CO2e per month</label>
+          <input id="monthly-goal" type="number" min="10" max="1000" step="5" value="180">
+          <div class="goal-meter" aria-label="Monthly goal progress"><span id="goal-fill"></span></div>
+          <p id="goal-text">Save an entry to compare progress against your goal.</p>
+          <div class="export-row">
+            <button class="button secondary compact" id="export-json" type="button">Export JSON</button>
+            <button class="button secondary compact" id="export-csv" type="button">Export CSV</button>
+            <button class="button danger compact" id="reset-data" type="button">Reset data</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="actions-section" id="actions">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Recommendations</p>
+          <h2>Your climate action plan</h2>
+        </div>
+        <p>Actions are ranked by estimated impact and can be filtered by category. Completion state is persisted locally.</p>
+      </div>
+      <div class="progress-panel">
+        <div>
+          <span class="progress-icon" aria-hidden="true">OK</span>
+          <p><strong><span id="completed-count">0</span> actions completed</strong><small>Every action improves your annual saving estimate.</small></p>
+        </div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <strong id="progress-percent">0%</strong>
+      </div>
+      <div class="action-filters" role="group" aria-label="Filter actions">
+        <button class="active" data-filter="all" type="button">All actions</button>
+        <button data-filter="transport" type="button">Transport</button>
+        <button data-filter="food" type="button">Food</button>
+        <button data-filter="energy" type="button">Energy</button>
+        <button data-filter="waste" type="button">Waste</button>
+      </div>
+      <div class="actions-grid" id="actions-grid"></div>
+    </section>
+
+    <section class="methodology-section" id="methodology">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Engineering notes</p>
+          <h2>How the estimate works</h2>
+        </div>
+        <p>The project uses transparent, editable constants so a future version can plug in a verified emissions API or region-specific database.</p>
+      </div>
+
+      <div class="method-grid">
+        <article>
+          <h3>Data model</h3>
+          <p>Each saved entry stores date, total CO2e, category values, input values, largest source, and goal context. This gives the app enough structure for analytics without a backend.</p>
+        </article>
+        <article>
+          <h3>Privacy-first persistence</h3>
+          <p>Local Storage keeps history and completed actions on the user's device. Export buttons allow data portability through JSON or CSV.</p>
+        </article>
+        <article>
+          <h3>Resume upgrade path</h3>
+          <p>The same architecture can be extended with authentication, Firebase or Supabase storage, server-side APIs, and Chart.js or D3 visualizations.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">C</span><span>Carbon<span>Wise</span></span></a>
+    <p>Built for SDG 13: Climate Action. Data stays in your browser.</p>
+    <a href="#home">Back to top</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

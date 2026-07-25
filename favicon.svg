@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CarbonWise logo">
+  <rect width="64" height="64" rx="18" fill="#188c61"/>
+  <path d="M42.5 20.5c-4.8-4.5-12.4-4.2-16.9.6-4.5 4.8-4.2 12.4.6 16.9 4.2 3.9 10.4 4.2 14.9.9" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M39 16c5 0 9 4 9 9-5 0-9-4-9-9Z" fill="#d9f1a8"/>
+</svg>
