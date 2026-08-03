@@ -41,7 +41,7 @@ This repository demonstrates a complete MVP with:
 
 ## Live demo
 
-> Add your public deployment link here once available.
+https://carbonwise-ashmit.netlify.app/
 
 ## Tech stack
 
